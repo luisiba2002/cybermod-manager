@@ -16,6 +16,14 @@ namespace cybermod_manager.Controllers
         {
             //Comenzamos probando solo con Steam
             string? steamPath = Utils.FileFinderUtils.FileFinder.FindSteamPath();
+            if (!string.IsNullOrEmpty(steamPath))
+            {
+                Console.WriteLine($"{DateTime.UtcNow} DEBUG - Steam path found: {steamPath}");
+            }
+            else
+            {
+                Console.WriteLine($"{DateTime.UtcNow} ERROR - Steam path not found");
+            }
         }
     }
 }

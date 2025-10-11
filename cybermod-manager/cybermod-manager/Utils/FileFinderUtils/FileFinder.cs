@@ -22,6 +22,11 @@ namespace cybermod_manager.Utils.FileFinderUtils
             {
                 try
                 {
+                    if(!isWindows && !RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                    {
+                        Console.WriteLine($"{DateTime.UtcNow} ERROR - Trying to access Windows registry on a non-Windows OS");
+                        return null;
+                    }
                     object? value = Registry.GetValue(steam_registry, "InstallPath", null);
                     if (value is string installationPath)
                     {
@@ -31,6 +36,7 @@ namespace cybermod_manager.Utils.FileFinderUtils
                 }
                 catch (Exception ex)
                 {
+                    Console.WriteLine($"{DateTime.UtcNow} ERROR - Exception while accessing registry: {ex.Message}");
                     return null;
                 }
             }
