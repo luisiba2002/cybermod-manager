@@ -8,6 +8,7 @@ namespace cybermod_manager.Controllers
 {
     public class ModManager
     {
+        public static string? gamePath;
         public ModManager()
         {
 
@@ -17,7 +18,15 @@ namespace cybermod_manager.Controllers
             Console.WriteLine("//// GESTOR DE MODS DEL CYBERPUNK 2077 ////");
             Console.WriteLine("//// TODO - Crear clase Logger ////");
             #region 1 Localizar la ruta de instalación del juego
-            GameLocator.LocateGame();
+            gamePath = GameLocator.LocateGame();
+            if (!string.IsNullOrEmpty(gamePath))
+            {
+
+            }
+            else
+            {
+
+            }
             #endregion
             Console.WriteLine("FIN del programa jeje");
         }

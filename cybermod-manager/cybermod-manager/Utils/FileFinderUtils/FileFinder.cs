@@ -14,7 +14,7 @@ namespace cybermod_manager.Utils.FileFinderUtils
     {
         public static readonly bool is64Bit = Environment.Is64BitOperatingSystem;
         public static readonly bool isWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-        public static string? FindSteamPath()
+        public static string? FindSteamRegistryPath()
         {
             string? steam_registry = is64Bit ? ConfigService.GetSteamRegistry() : ConfigService.GetSteamRegistry32();
 
@@ -42,7 +42,6 @@ namespace cybermod_manager.Utils.FileFinderUtils
             }
             return null;
         }
-
         public static void FindEpicPath()
         {
 
@@ -50,6 +49,20 @@ namespace cybermod_manager.Utils.FileFinderUtils
         public static void FindGOGPath()
         {
 
+        }
+        public static string? FindCommonSteamPaths()
+        {
+            //Buscamos en las rutas más comunes de instalación
+            List<string> steamCommonPaths = ConfigService.GetCommonSteamPaths().ToList();
+            foreach(string path in steamCommonPaths)
+            {
+                if (Directory.Exists(path))
+                {
+                    return path;
+                }
+            }
+            Console.WriteLine($"[{DateTime.UtcNow}] DEBUG - No se ha encontrado la instalación en las rutas habituales");
+            return null;
         }
     }
 }

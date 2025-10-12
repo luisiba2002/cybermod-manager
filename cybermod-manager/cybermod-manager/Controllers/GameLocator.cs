@@ -8,22 +8,28 @@ namespace cybermod_manager.Controllers
 {
     public class GameLocator
     {
+        public static string? steamPath;
         public GameLocator()
         {
 
         }
-        public static void LocateGame()
+        public static string? LocateGame()
         {
-            //Comenzamos probando solo con Steam
-            string? steamPath = Utils.FileFinderUtils.FileFinder.FindSteamPath();
+            steamPath = Utils.FileFinderUtils.FileFinder.FindSteamRegistryPath();
             if (!string.IsNullOrEmpty(steamPath))
             {
                 Console.WriteLine($"{DateTime.UtcNow} DEBUG - Steam path found: {steamPath}");
             }
             else
             {
-                Console.WriteLine($"{DateTime.UtcNow} ERROR - Steam path not found");
+                steamPath = Utils.FileFinderUtils.FileFinder.FindCommonSteamPaths();
+                if (!string.IsNullOrEmpty(steamPath))
+                {
+                    Console.WriteLine($"{DateTime.UtcNow} DEBUG - Steam path found: {steamPath}");
+                }
+                else Console.WriteLine($"{DateTime.UtcNow} ERROR - Steam path not found in registry nor in common Steam installation paths.");
             }
+            return steamPath;
         }
     }
 }
